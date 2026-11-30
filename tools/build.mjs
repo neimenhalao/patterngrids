@@ -13,7 +13,7 @@ import { SOURCES, checkLicence, checkMotif } from '../src/content/sources.js';
 import * as TX from '../src/content/text.js';
 
 const DOMAIN = process.env.SITE_DOMAIN || 'neimenhalao.github.io';
-const BP = (process.env.BASE_PATH ?? (process.env.SITE_DOMAIN ? '' : '/patterngrids')).replace(/\/$/, '');
+const BP = (process.env.BASE_PATH || (process.env.SITE_DOMAIN ? '' : '/patterngrids')).replace(/\/$/, '');
 const NOINDEX = process.env.NOINDEX === '1';
 const GOAT = process.env.GOATCOUNTER || '';
 const BASE = `https://${DOMAIN}${BP}`;
