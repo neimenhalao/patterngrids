@@ -1,0 +1,217 @@
+{
+  "defaults": {
+    "width": 120,
+    "colors": 30,
+    "median": 3
+  },
+  "birds-animals": {
+    "width": 110,
+    "colors": 24,
+    "autocrop": true
+  },
+  "botanical": {
+    "width": 100,
+    "colors": 22,
+    "autocrop": 8,
+    "saturation": 1.25
+  },
+  "japanese-prints": {
+    "width": 130,
+    "colors": 18,
+    "median": 1
+  },
+  "posters": {
+    "width": 90,
+    "colors": 18
+  },
+  "the-great-wave-off-kanagawa-hokusai": {
+    "width": 140,
+    "colors": 16,
+    "median": 1
+  },
+  "american-flamingo-audubon": {
+    "crop": [
+      0.05,
+      0.1,
+      0.97,
+      0.84
+    ],
+    "autocrop": false,
+    "width": 100,
+    "skip": true,
+    "why": "head lost in conversion, rejected 2026-11-30"
+  },
+  "wheat-field-with-cypresses-van-gogh": {
+    "crop": [
+      0.035,
+      0.035,
+      0.965,
+      0.965
+    ]
+  },
+  "cypresses-van-gogh": {
+    "crop": [
+      0.03,
+      0.03,
+      0.97,
+      0.97
+    ]
+  },
+  "irises-van-gogh": {
+    "autocrop": false,
+    "width": 130,
+    "colors": 28,
+    "saturation": 1.1
+  },
+  "the-flowering-orchard-van-gogh": {
+    "crop": [
+      0.06,
+      0.04,
+      0.94,
+      0.96
+    ],
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "_comment": "Settings per theme, then per slug. 'skip' leaves a work out. See tools/offline/art-to-stitch.mjs.",
+  "the-japanese-footbridge-monet": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "roses-van-gogh": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "green-wheat-fields-auvers-van-gogh": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "still-life-of-oranges-and-lemons-with-blue-gloves-van-gogh": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-olive-orchard-van-gogh": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-artists-garden-in-argenteuil-monet": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "sainte-adresse-monet": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "cliffs-at-pourville-monet": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-lighthouse-at-honfleur-seurat": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "children-playing-on-the-beach-cassatt": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "breezing-up-a-fair-wind-homer": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-red-school-house-homer": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "a-bouquet-of-flowers-with-insects-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "gladiolus-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "narcissus-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "iris-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "spiderwort-tradescantia-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "iris-ochroleuca-redoute": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "biscuits-lefevre-utile-mucha": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "blue-jay-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "american-robin-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "eastern-bluebird-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "ruby-throated-hummingbird-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "american-goldfinch-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "carolina-parakeet-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "roseate-spoonbill-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "wood-duck-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "baltimore-oriole-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "cedar-waxwing-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "mockingbird-audubon": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "sunflowers-van-gogh": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-dance-class-degas": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-milkmaid-vermeer": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "the-threatened-swan-asselijn": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  },
+  "blue-morpho-butterfly-on-a-yellow-flower-merian": {
+    "skip": true,
+    "why": "rejected in visual review 2026-11-30"
+  }
+}
