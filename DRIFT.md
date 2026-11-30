@@ -59,7 +59,7 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 7. **Til COO-rapporten kl. 16:** én til tre linjer.
 
 ## Status
-- **2026-11-30: forhåndsvisning bygget** – se «Innhold» over. Venter på domenekjøp (patterngrids.com), deretter «Lansering».
+- **2026-11-30: forhåndsvisning LIVE** på https://neimenhalao.github.io/patterngrids/ (NOINDEX, robots blokkerer alt). Repo neimenhalao/patterngrids, Pages via Actions, tester og bygg grønne. 1:1-test: 26 PDF-utskrifter innenfor 0,13 mm. Se «Innhold» over. Venter på domenekjøp (patterngrids.com), deretter «Lansering».
 - **Venter på eier:** kjøp av patterngrids.com, DNS, GoatCounter-konto, Search Console-bekreftelse.
 
 ## Sesongkalender (publiser 6–8 uker før toppen)
