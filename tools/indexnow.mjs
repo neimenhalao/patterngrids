@@ -18,7 +18,9 @@ if (process.argv.includes('--dry')) { console.log(list.join('\n')); process.exit
 for (let i = 0; i < list.length; i += 9000) {
   const res = await fetch('https://api.indexnow.org/indexnow', { method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' }, body: JSON.stringify({ host, key, keyLocation: `https://${host}/${key}.txt`, urlList: list.slice(i, i + 9000) }) });
   console.log(`IndexNow: ${res.status} for ${list.slice(i, i + 9000).length} URLs`);
-  if (res.status >= 300) process.exit(1);
+  // IndexNow is a courtesy ping: a refusal (e.g. 403 while the key file is not yet verified) must not
+  // turn the deploy red. Report it as a warning annotation and stop without recording the URLs as sent.
+  if (res.status >= 300) { console.log(`::warning::IndexNow answered ${res.status}: ${(await res.text()).slice(0, 200)}`); process.exit(0); }
 }
 await mkdir('data', { recursive: true });
 await writeFile(sentFile, JSON.stringify([...new Set([...sent, ...list])].sort(), null, 0));

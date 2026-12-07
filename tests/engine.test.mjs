@@ -10,8 +10,8 @@ import { beadList, total, tiles, textRows, size } from '../src/engine/grid.js';
 import { checkLicence, checkMotif } from '../src/content/sources.js';
 import DMC from '../src/data/dmc.js';
 
-test('motifs: 50–100, unique slugs, rectangular, fit one 29 × 29 board, known colours', () => {
-  assert.ok(MOTIFS.length >= 50 && MOTIFS.length <= 100, `count ${MOTIFS.length}`);
+test('motifs: 50–250, unique slugs, rectangular, fit one 29 × 29 board, known colours', () => {
+  assert.ok(MOTIFS.length >= 50 && MOTIFS.length <= 250, `count ${MOTIFS.length}`);
   assert.equal(new Set(MOTIFS.map((m) => m.slug)).size, MOTIFS.length);
   for (const m of MOTIFS) {
     const { w, h } = size(m.rows);

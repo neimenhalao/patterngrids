@@ -12,7 +12,7 @@ const NO_TIPS = {
   nature: 'Fint til vår- og sommerprosjekter, og som magnet på kjøleskapet.',
   everyday: 'En enkel form som passer for nybegynnere.',
 };
-export const noTip = (m) => NO_TIPS[m.cats[0]] || NO_TIPS.everyday;
+export const noTip = (m) => m.noTip || NO_TIPS[m.cats[0]] || NO_TIPS.everyday;
 
 export const howToEn = `<h3>How to make it</h3><ol>
 <li>Print the pattern at 100 % (“Actual size”). Measure the 50 mm bar on the sheet to check the scale.</li>

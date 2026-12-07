@@ -60,6 +60,7 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 
 ## Status
 - **2026-11-30: forhåndsvisning LIVE** på https://neimenhalao.github.io/patterngrids/ (NOINDEX, robots blokkerer alt). Repo neimenhalao/patterngrids, Pages via Actions, tester og bygg grønne. 1:1-test: 26 PDF-utskrifter innenfor 0,13 mm. Se «Innhold» over. Venter på domenekjøp (patterngrids.com), deretter «Lansering».
+- **2026-12-07 (julesesong):** 8 nye egentegnede julemotiver (julekurv, julekule, pepperkakehus, nisselue, julekrans, kristtorn, julelys, vott; jul nå 21, totalt 106), julblokk på forsidene (en/no, vises bare nov–des), «Mer til jul»-lenker på julesidene (navnemaker med «God jul»/«MERRY XMAS», bokstaver). Titlene på jul-sidene og hubene er låst på 13/98 (`titleCount`/`hubN`) så indekserte titler ikke endres. IndexNow-avvisning gir nå advarsel, ikke rød kjøring.
 - **Venter på eier:** kjøp av patterngrids.com, DNS, GoatCounter-konto, Search Console-bekreftelse.
 
 ## Sesongkalender (publiser 6–8 uker før toppen)

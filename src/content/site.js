@@ -10,8 +10,13 @@ export const BEAD_CATS = [
     intro: 'Fruit, sweets and fast food: bright colours, simple shapes and good coaster or magnet sizes.',
     noIntro: 'Frukt, godteri og gatekjøkken: klare farger, enkle former og fine størrelser for brikker og magneter.' },
   { id: 'christmas', name: 'Christmas', no: 'jul', noName: 'Jul',
-    intro: 'Christmas trees, stockings, gingerbread and Santa. Make them as tree ornaments, gift tags or window decorations.',
-    noIntro: 'Juletre, julestrømpe, pepperkakemann og nisse. Lag dem som juletrepynt, til- og fra-lapper eller vinduspynt.' },
+    titleCount: 13, // the page title is kept as indexed (13); the page itself lists every Christmas motif
+    intro: 'Christmas trees, stockings, gingerbread houses, woven hearts, baubles and Santa. Make them as tree ornaments, gift tags or window decorations.',
+    noIntro: 'Juletre, julestrømpe, pepperkakehus, julekurv, julekuler og nisse. Lag dem som juletrepynt, til- og fra-lapper eller vinduspynt.',
+    more: {
+      en: '<h2>More for Christmas</h2><p>Write <a href="/name-maker/?t=MERRY%20XMAS">a Christmas greeting in beads</a> with the name maker, or make name tags for the presents with the <a href="/alphabet/">bead alphabets</a>. Every pattern prints at 1:1, so a whole class can bead from the same sheets. See also <a href="/bead-patterns/nature/">winter and nature patterns</a>.</p>',
+      no: '<h2>Mer til jul</h2><p>Skriv <a href="/no/navn/?t=GOD%20JUL">God jul i perler</a> med navnemakeren, eller lag navnelapper til julegavene med <a href="/no/bokstaver/">perlebokstavene</a>. Alle mønstrene skrives ut i 1:1, så hele klassen kan perle fra de samme arkene. Se også <a href="/no/perlemonstre/natur/">natur og vinter</a>.</p>',
+    } },
   { id: 'halloween', name: 'Halloween', no: 'halloween', noName: 'Halloween',
     intro: 'Pumpkins, ghosts, black cats and bats for October decorations and classroom projects.',
     noIntro: 'Gresskar, spøkelser, svarte katter og flaggermus til pynt i oktober og prosjekter i klasserommet.' },
