@@ -72,6 +72,22 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 | Halloween | oktober | 15–20 nye motiver (mumie, flaggermus 2, edderkoppnett), gresskar i flere størrelser | 2027-08-15 |
 | Jul (størst) | nov–des | 30 nye julemotiver, adventskalender-serie (24 små mønstre), korssting-julekort | 2027-09-15 |
 
+## Kamp om synlighet
+Neste mottrekk (øverst = først):
+- [ ] **Jul-siden (no):** vis alle mønstrene som små bilder øverst og ta «gratis perlemønster til jul» med i ingressen. Tittelen er låst på 13, men vi har 21 julemotiver: oppdater tallet i tittelen.
+- [ ] **Santa (en):** vis størrelse og perletall i beskrivelsen, og lenk fra jul-siden med teksten «Santa perler bead pattern».
+- [ ] **Valentinsdag** (frist 2026-12-20, se sesongkalenderen).
+
+### 2026-12-14
+Search Console 28 dager (data til 12.12). Google søkt 14.12 uten personlig tilpasning, fra Bergen. «santa perler bead pattern» er søkt med gl=us. Snittplass siste 7 dager 8,8 (9,7 forrige mandag).
+| Søk | Visn. / klikk | Plass (SC) | Plass i Google 14.12 | Over oss |
+|---|---|---|---|---|
+| perlemønster jul gratis | 59 / 2 | 8,3 | 7 | Pinterest (to ganger), hama.unosite.dk, viivilla, vibbedille, ritohobby |
+| santa perler bead pattern | 33 / 0 | 8,1 | ikke blant de 9 første | perler.com (fire treff), Pinterest, diycandy, Etsy, mybeadpattern |
+| perle pepperkakemann | 31 / 0 | 6,4 | **1** | ingen |
+- **Hva de gjør bedre:** mange bilder på én side og store tall i tittelen («83 ideer», «75+ Free Patterns!»).
+- **Her slår vi dem:** nr. 1 på «perle pepperkakemann», foran perlepop.com. Tittelen med «1:1 med perleliste (21×21)» virker. Ikke endre den.
+
 ## Backlogg (prioritert)
 1. **Mål bildeklikkraten** (Google Bilder) i Search Console fra uke 2. Hvis bildevisninger gir få klikk: mindre forhåndsbilder og tydelig «Print at 1:1»-tekst i bildet.
 2. **16 × 16-varianter** av de 30 mest besøkte motivene (små brett, nybegynnere) – egen størrelse på samme side, ikke nye sider.
