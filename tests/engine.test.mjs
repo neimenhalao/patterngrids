@@ -50,6 +50,7 @@ test('fonts: A–Z, 0–9 and ÆØÅ in every style; names render', () => {
     assert.ok(r.length > 5 && r.every((x) => x.length === r[0].length), id);
   }
   assert.deepEqual(textRows('', FONTS.block), []);
+  for (const f of Object.values(FONTS)) assert.ok(textRows('A♥', f)[0].length > textRows('A', f)[0].length + 4, 'heart glyph');
 });
 
 test('cross-stitch charts: licence gate, size, colours are real DMC numbers', () => {

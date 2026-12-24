@@ -42,6 +42,14 @@ export const mirror = (rows) => rows.map((r) => [...r].reverse().join(''));
 
 // Text -> rows in a pixel font. font = FONTS[id]; returns rows using `fill` as the bead letter.
 // border: 'none' | 'outline' | 'box'.  Unknown characters are skipped.
+// ♥ is not in the pixel fonts, so we draw our own in each capital height (5, 7, 10 and 15 beads).
+const HEARTS = {
+  5: '.#.#./#####/#####/.###./..#..',
+  7: '.##.##./#######/#######/#######/.#####./..###../...#...',
+  10: '..##...##../.####.####./###########/###########/###########/.#########./..#######../...#####.../....###..../.....#.....',
+  15: '..####...####../.######.######./###############/###############/###############/###############/###############/###############/.#############./..###########../...#########.../....#######..../.....#####...../......###....../.......#.......',
+};
+const heartGlyph = (font) => { const [top, rows] = font.glyphs.H; return [top, HEARTS[rows.split('/').length]]; };
 export function textRows(text, font, { fill = 'R', border = 'outline', edge = 'K', back = 'W', spacing = 1, lineGap = 1, upper = false } = {}) {
   const lines = String(text).replace(/\r/g, '').split('\n').map((l) => (upper ? l.toUpperCase() : l)).slice(0, 6);
   const H = font.ascent + font.descent;
@@ -52,6 +60,7 @@ export function textRows(text, font, { fill = 'R', border = 'outline', edge = 'K
     for (const ch of line) {
       let g = font.glyphs[ch];
       if (!g && font.glyphs[ch.toUpperCase()]) g = font.glyphs[ch.toUpperCase()];
+      if (ch === '♥' || ch === '❤') g = heartGlyph(font);
       if (ch === ' ') { for (let i = 0; i < spaceW; i++) cols.push(Array(H).fill(EMPTY)); continue; }
       if (!g) continue;
       if (!first) for (let i = 0; i < spacing; i++) cols.push(Array(H).fill(EMPTY));

@@ -10,7 +10,7 @@ export const BEAD_CATS = [
     intro: 'Fruit, sweets and fast food: bright colours, simple shapes and good coaster or magnet sizes.',
     noIntro: 'Frukt, godteri og gatekjøkken: klare farger, enkle former og fine størrelser for brikker og magneter.' },
   { id: 'christmas', name: 'Christmas', no: 'jul', noName: 'Jul',
-    titleCount: 13, // the page title is kept as indexed (13); the page itself lists every Christmas motif
+    titleCount: { en: 13 }, // the English title is kept as indexed (13); the Norwegian title shows the live count
     intro: 'Christmas trees, stockings, gingerbread houses, woven hearts, baubles and Santa. Make them as tree ornaments, gift tags or window decorations.',
     noIntro: 'Juletre, julestrømpe, pepperkakehus, julekurv, julekuler og nisse. Lag dem som juletrepynt, til- og fra-lapper eller vinduspynt.',
     more: {
@@ -24,8 +24,16 @@ export const BEAD_CATS = [
     intro: 'Easter eggs, bunnies and chicks in spring colours.',
     noIntro: 'Påskeegg, harer og kyllinger i vårfarger.' },
   { id: 'valentines', name: 'Valentine’s Day', no: 'valentin', noName: 'Valentinsdag og hjerter',
-    intro: 'Hearts, roses and love letters for Valentine’s cards and gifts.',
-    noIntro: 'Hjerter, roser og kjærlighetsbrev til kort og gaver.' },
+    intro: 'Hearts in many sizes, a teddy bear, a rose, a love letter and an “I ♥ you” sign. Make them as Valentine’s cards, magnets, gift tags or a small heart for everyone in class.',
+    noIntro: 'Hjerter i flere størrelser, bamse, rose, kjærlighetsbrev og «I ♥ you»-skilt. Lag dem som valentinskort, magneter, gavelapper eller et lite hjerte til hver i klassen.',
+    desc: {
+      en: (n) => `${n} free Valentine’s Day bead patterns: hearts, a teddy bear, a rose and an “I ♥ you” sign. Print at the true size of your pegboard, with bead lists for Hama, Perler and Artkal.`,
+      no: (n) => `${n} gratis perlemønstre til valentinsdagen: hjerter, bamse, rose og «I ♥ you»-skilt. Skriv ut i riktig størrelse for perlebrettet, med perleliste for Hama, Perler og Artkal.`,
+    },
+    more: {
+      en: '<h2>Ideas for Valentine’s Day</h2><ul><li><b>For a whole class:</b> the <a href="/bead-patterns/small-hearts/">nine small hearts</a> fit on one board, so three sheets give 27 pupils a heart each.</li><li><b>For a card:</b> choose 2.6 mm mini beads before you print. The <a href="/bead-patterns/candy-heart/">candy heart</a> is then 7 cm wide and fits on the front of a folded A6 card.</li><li><b>With a name:</b> write <a href="/name-maker/?t=I%20%E2%99%A5%20YOU">I ♥ YOU</a> or two names with a heart between them in the <a href="/name-maker/">name maker</a>.</li><li><b>First pattern:</b> the plain <a href="/bead-patterns/heart/">red heart</a> has only two colours.</li></ul><p>Prefer a needle? See the <a href="/cross-stitch/flowers/">flower cross stitch charts</a>.</p>',
+      no: '<h2>Tips til valentinsdagen</h2><ul><li><b>Til hele klassen:</b> <a href="/no/perlemonstre/ni-sma-hjerter/">Ni små hjerter</a> får plass på ett brett, så tre ark gir 27 elever hvert sitt hjerte.</li><li><b>Til kort:</b> Velg miniperler (2,6 mm) før du skriver ut. Da blir <a href="/no/perlemonstre/sukkerhjerte-med-love/">sukkerhjertet</a> 7 cm bredt og passer på forsiden av et brettet A6-kort.</li><li><b>Med navn:</b> Skriv <a href="/no/navn/?t=I%20%E2%99%A5%20YOU">I ♥ YOU</a> eller to navn med et hjerte mellom i <a href="/no/navn/">navnemakeren</a>.</li><li><b>Første mønster:</b> Det enkle <a href="/no/perlemonstre/hjerte/">røde hjertet</a> har bare to farger.</li></ul>',
+    } },
   { id: 'autumn', name: 'Autumn & Thanksgiving', no: 'host', noName: 'Høst',
     intro: 'Maple leaves, pumpkins, candy corn and a Thanksgiving turkey.',
     noIntro: 'Lønneblader, gresskar og en kalkun til Thanksgiving.' },

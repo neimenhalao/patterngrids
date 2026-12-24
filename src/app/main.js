@@ -130,6 +130,7 @@ async function nameMaker(d) {
     history.replaceState(null, '', '?' + q.toString());
   };
   $$('#nm-form input, #nm-form select, #nm-form textarea').forEach((e) => e.addEventListener('input', render));
+  f('btn-heart')?.addEventListener('click', () => { const a = f('nm-text'); a.setRangeText('♥', a.selectionStart, a.selectionEnd, 'end'); a.focus(); render(); });
   f('pr-pitch')?.addEventListener('change', render);
   const printRows = (list) => {
     const sheets = [];
