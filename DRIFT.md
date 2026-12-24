@@ -61,6 +61,7 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 ## Status
 - **2026-11-30: forhåndsvisning LIVE** på https://neimenhalao.github.io/patterngrids/ (NOINDEX, robots blokkerer alt). Repo neimenhalao/patterngrids, Pages via Actions, tester og bygg grønne. 1:1-test: 26 PDF-utskrifter innenfor 0,13 mm. Se «Innhold» over. Venter på domenekjøp (patterngrids.com), deretter «Lansering».
 - **2026-12-07 (julesesong):** 8 nye egentegnede julemotiver (julekurv, julekule, pepperkakehus, nisselue, julekrans, kristtorn, julelys, vott; jul nå 21, totalt 106), julblokk på forsidene (en/no, vises bare nov–des), «Mer til jul»-lenker på julesidene (navnemaker med «God jul»/«MERRY XMAS», bokstaver). Titlene på jul-sidene og hubene er låst på 13/98 (`titleCount`/`hubN`) så indekserte titler ikke endres. IndexNow-avvisning gir nå advarsel, ikke rød kjøring.
+- **2026-12-24 (valentinsdag):** 7 nye egentegnede motiver («I ♥ you»-skilt, bamse med hjerte, hjerte med pil, regnbuehjerte, sukkerhjerte, hjertelås, ni små hjerter; valentin nå 11, totalt 113). Kontrollert som bilder; en hjertekjærlighet på pinne ble forkastet. Navnemakeren har «Sett inn ♥» med egentegnet hjerte i alle fem skriftene. Forsidene viser jul 1.11–23.12 og valentin 24.12–14.2. Den engelske jul-tittelen og hubtitlene er fortsatt låst på 13/98; den norske jul-tittelen viser nå riktig antall (21).
 - **Venter på eier:** kjøp av patterngrids.com, DNS, GoatCounter-konto, Search Console-bekreftelse.
 
 ## Sesongkalender (publiser 6–8 uker før toppen)
@@ -74,9 +75,10 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
-- [ ] **Jul-siden (no):** vis alle mønstrene som små bilder øverst og ta «gratis perlemønster til jul» med i ingressen. Tittelen er låst på 13, men vi har 21 julemotiver: oppdater tallet i tittelen.
+- [ ] **Jul-siden (no):** vis alle mønstrene som små bilder øverst og ta «gratis perlemønster til jul» med i ingressen. Tallet i den norske tittelen er rettet fra 13 til 21 den 2026-12-24 (c1f81bc); resten gjenstår og kan vente til høsten 2027.
 - [ ] **Santa (en):** vis størrelse og perletall i beskrivelsen, og lenk fra jul-siden med teksten «Santa perler bead pattern».
-- [ ] **Valentinsdag** (frist 2026-12-20, se sesongkalenderen).
+- [x] **Valentinsdag** (frist 2026-12-20, gjort 2026-12-24, commit c1f81bc): 7 nye motiver, tips og interne lenker på /bead-patterns/valentines/ og /no/perlemonstre/valentin/, ♥ i navnemakeren. **Måles mandag 2027-01-25** i Search Console: visninger og plass for de to sidene og de 14 nye motivsidene. Korssting-hjerter er ikke laget.
+- [ ] **Etter 14. februar 2027:** kjør `gh workflow run deploy.yml -R neimenhalao/patterngrids`, så valentinsblokken forsvinner fra forsidene (den styres av byggedatoen).
 
 ### 2026-12-14
 Search Console 28 dager (data til 12.12). Google søkt 14.12 uten personlig tilpasning, fra Bergen. «santa perler bead pattern» er søkt med gl=us. Snittplass siste 7 dager 8,8 (9,7 forrige mandag).
