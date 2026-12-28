@@ -75,10 +75,23 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
+- [ ] **Navnemakeren er for bred på mobil** (431 mot 375 px, funnet 24.12). Rett den først.
+- [ ] **Dyremønstre, først panda:** «panda perler bead pattern» ligger på plass 8,2 uten klikk. Ta størrelse, antall perler og «free 1:1 PDF» med i beskrivelsen, og lenk tydelig fra dyrekategorien. Se om samme mønster passer for alle motivsider.
 - [ ] **Jul-siden (no):** vis alle mønstrene som små bilder øverst og ta «gratis perlemønster til jul» med i ingressen. Tallet i den norske tittelen er rettet fra 13 til 21 den 2026-12-24 (c1f81bc); resten gjenstår og kan vente til høsten 2027.
 - [ ] **Santa (en):** vis størrelse og perletall i beskrivelsen, og lenk fra jul-siden med teksten «Santa perler bead pattern».
 - [x] **Valentinsdag** (frist 2026-12-20, gjort 2026-12-24, commit c1f81bc): 7 nye motiver, tips og interne lenker på /bead-patterns/valentines/ og /no/perlemonstre/valentin/, ♥ i navnemakeren. **Måles mandag 2027-01-25** i Search Console: visninger og plass for de to sidene og de 14 nye motivsidene. Korssting-hjerter er ikke laget.
 - [ ] **Etter 14. februar 2027:** kjør `gh workflow run deploy.yml -R neimenhalao/patterngrids`, så valentinsblokken forsvinner fra forsidene (den styres av byggedatoen).
+
+### 2026-12-28
+Search Console siste 7 dager (20.–26.12). Google søkt 28.12 uten personlig tilpasning (norske søk fra Bergen, engelske med gl=us). Snittplass 6,2 (6,4 den 23.12). 187 og 180 visninger 24. og 25.12, 210 den 26.12: juletoppen er over.
+| Søk | Visn. / klikk (7 d) | Plass (SC) | Plass i Google 28.12 | Over oss |
+|---|---|---|---|---|
+| perlemønster jul | 61 / 1 | 4,9 | **5** | Pinterest (to ganger), hama.unosite.dk, viivilla |
+| panda perler bead pattern | 12 / 0 | 8,2 | ikke blant de 8 første | diycandy («20+ Free Patterns»), Pinterest, Etsy, 1pindou, beaddraft («Free Chart & Color Counts») |
+| perle bokstaver | 9 / 0 | 11,0 | ikke blant de 8 første | nettbutikker (Panduro, minlillehobby, by Fie) |
+- **Ikke jag «perle bokstaver»:** folk vil kjøpe bokstavperler, ikke mønstre.
+- **Google viser fortsatt «13 gratis perlemønstre»** for jul-siden. Tittelen ble rettet til 21 den 24.12 og er ikke hentet på nytt.
+- **Her slår vi dem:** «perlemønster jul gratis» har 3 klikk på 25 visninger (plass 4,5).
 
 ### 2026-12-14
 Search Console 28 dager (data til 12.12). Google søkt 14.12 uten personlig tilpasning, fra Bergen. «santa perler bead pattern» er søkt med gl=us. Snittplass siste 7 dager 8,8 (9,7 forrige mandag).
