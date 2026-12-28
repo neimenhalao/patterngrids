@@ -5,7 +5,11 @@ export const SITE = { name: 'PatternGrids', tagline: 'Free printable bead and cr
 export const BEAD_CATS = [
   { id: 'animals', name: 'Animals', no: 'dyr', noName: 'Dyr',
     intro: 'Cats, dogs, farm animals, sea life and a few dinosaurs. Each animal fits on one large square pegboard and prints at the exact size of your board.',
-    noIntro: 'Katter, hunder, gårdsdyr, sjødyr og noen dinosaurer. Hvert dyr får plass på ett stort firkantet perlebrett og skrives ut i nøyaktig samme størrelse som brettet.' },
+    noIntro: 'Katter, hunder, gårdsdyr, sjødyr og noen dinosaurer. Hvert dyr får plass på ett stort firkantet perlebrett og skrives ut i nøyaktig samme størrelse som brettet.',
+    more: {
+      en: '<h2>Animals with few colours</h2><ul><li><a href="/bead-patterns/panda/">Panda Perler bead pattern</a>: {{panda}}</li><li><a href="/bead-patterns/penguin/">Penguin Perler bead pattern</a>: {{penguin}}</li><li><a href="/bead-patterns/koala/">Koala Perler bead pattern</a>: {{koala}}</li><li><a href="/bead-patterns/fox/">Fox Perler bead pattern</a>: {{fox}}</li><li><a href="/bead-patterns/turtle/">Turtle Perler bead pattern</a>: {{turtle}}</li></ul>',
+      no: '<h2>Dyr med få farger</h2><ul><li><a href="/no/perlemonstre/panda/">Panda perlemønster</a>: {{panda}}</li><li><a href="/no/perlemonstre/pingvin/">Pingvin perlemønster</a>: {{penguin}}</li><li><a href="/no/perlemonstre/koala/">Koala perlemønster</a>: {{koala}}</li><li><a href="/no/perlemonstre/rev/">Rev perlemønster</a>: {{fox}}</li><li><a href="/no/perlemonstre/skilpadde/">Skilpadde perlemønster</a>: {{turtle}}</li></ul>',
+    } },
   { id: 'food', name: 'Food', no: 'mat', noName: 'Mat',
     intro: 'Fruit, sweets and fast food: bright colours, simple shapes and good coaster or magnet sizes.',
     noIntro: 'Frukt, godteri og gatekjøkken: klare farger, enkle former og fine størrelser for brikker og magneter.' },
@@ -44,6 +48,17 @@ export const BEAD_CATS = [
     intro: 'Rainbows, the sun and moon, balloons and crowns: simple shapes for every day.',
     noIntro: 'Regnbuer, sol og måne, ballonger og kroner: enkle former til hverdags.' },
 ];
+
+// Motifs shown first under “Similar patterns”; the rest is filled from the same category.
+export const BEAD_RELATED = {
+  panda: ['bear', 'koala', 'penguin', 'cow', 'black-cat', 'tiger'],
+  koala: ['panda', 'bear'], penguin: ['panda', 'koala'], cow: ['panda', 'pig'], tiger: ['lion', 'panda'], 'black-cat': ['cat', 'panda'],
+};
+
+// Plain Norwegian colour words for the summary at the top; the bead list keeps the makers’ names.
+export const COLOUR_NO = {
+  Yellow: 'Gul', Black: 'Svart', 'Teddybear Brown': 'Bamsebrun', Cream: 'Krem', Grey: 'Grå', Cerise: 'Kirsebærrosa', Beige: 'Beige', 'Reddish Brown': 'Rødbrun', 'Light Peach': 'Lys fersken', Burgundy: 'Burgunder', Claret: 'Vinrød', 'Light Grey': 'Lysegrå', 'Pastel Rose': 'Pastellrosé', White: 'Hvit', Orange: 'Oransje', 'Light Yellow': 'Lysegul', 'Cherry Red': 'Kirsebærrød', 'Bright Green': 'Klargrønn', Eucalyptus: 'Eukalyptus', 'Matt Rose': 'Matt rosa', 'Dark Red': 'Mørkerød', Purple: 'Lilla', Apricot: 'Aprikos', 'Dark Grey': 'Mørkegrå', 'Forest Green': 'Skoggrønn', Lavender: 'Lavendel', 'Pastel Blue': 'Pastellblå', 'Light Blue': 'Lyseblå', 'Pastel Purple': 'Pastellilla', 'Pastel Pink': 'Pastellrosa', 'Petrol Blue': 'Petrolblå', 'Dark Blush': 'Mørk rosé', 'Pastel Green': 'Pastellgrønn', Nougat: 'Nougat', 'Light Brown': 'Lysebrun', 'Cloudy White': 'Skyhvit', Tan: 'Gyllenbrun', Red: 'Rød', Green: 'Grønn', Pink: 'Rosa', 'Pastel Yellow': 'Pastellgul', 'Dark Green': 'Mørkegrønn', 'Light Green': 'Lysegrønn', Brown: 'Brun', Blue: 'Blå', Turquoise: 'Turkis', Plum: 'Plomme', 'Midnight Blue': 'Midnattsblå',
+};
 
 export const STITCH_COLLECTIONS = [
   { id: 'van-gogh', name: 'Van Gogh', title: 'Van Gogh cross stitch patterns', match: (p) => /van Gogh/.test(p.artist),

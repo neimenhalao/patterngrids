@@ -8,7 +8,7 @@ import DMC from '../src/data/dmc.js';
 import { BRANDS, brandColor, refHex, PITCHES } from '../src/engine/brands.js';
 import { beadList, total, size, SYMBOLS, textRows } from '../src/engine/grid.js';
 import { gridPNG } from './png.mjs';
-import { SITE, BEAD_CATS, STITCH_COLLECTIONS, FONT_INFO, FONT_ORDER } from '../src/content/site.js';
+import { SITE, BEAD_CATS, BEAD_RELATED, COLOUR_NO, STITCH_COLLECTIONS, FONT_INFO, FONT_ORDER } from '../src/content/site.js';
 import { SOURCES, checkLicence, checkMotif } from '../src/content/sources.js';
 import * as TX from '../src/content/text.js';
 
@@ -23,7 +23,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fmt = (n) => n.toLocaleString('en-US');
 const fmtNo = (n) => n.toLocaleString('nb-NO');
-const lowerFirst = (s) => s.replace(/^\p{Lu}(?=\p{Ll})/u, (c) => c.toLowerCase()); // keeps “I love you” and “LOVE” intact
+const lowerFirst = (s) => s.replace(/^\p{Lu}(?=\p{Ll})/u, (c, i, all) => (/^(Christmas|Easter|Santa|Halloween|Valentine)/.test(all) ? c : c.toLowerCase())); // keeps “I love you” and “LOVE” intact
 const cm = (mm) => (Math.round(mm / 10 * 10) / 10).toString();
 const cmNo = (mm) => cm(mm).replace('.', ',');
 const inch = (mm) => (Math.round((mm / 25.4) * 10) / 10).toString();
@@ -134,7 +134,9 @@ const creditHTML = (m, lang) => (m.src.startsWith('twemoji:')
   ? (lang === 'nb' ? `Bygger på Twemoji ${esc(m.src.slice(8).toUpperCase())} av Twitter, Inc. og andre bidragsytere, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Tegnet om til perlerutenett og endret av PatternGrids. <a href="/licenses/">Lisenser</a>.` : `Based on <a href="https://github.com/jdecked/twemoji">Twemoji</a> ${esc(m.src.slice(8).toUpperCase())} by Twitter, Inc. and other contributors, licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. Redrawn as a bead grid and changed by PatternGrids. <a href="/licenses/">Licences</a>.`)
   : (lang === 'nb' ? 'Tegnet perle for perle av PatternGrids.' : 'Drawn bead by bead by PatternGrids.'));
 
-const beadCard = (m, lang) => { const { w, h } = size(m.rows); const href = lang === 'nb' ? `/no/perlemonstre/${noSlug(m)}/` : `/bead-patterns/${m.slug}/`; return `<a class="card" href="${href}"><img src="/img/beads/${m.slug}.png" alt="" width="${(w + 2) * 12}" height="${(h + 2) * 12}" loading="lazy"><b>${esc(lang === 'nb' ? m.no : m.name)}</b><span>${w} × ${h}</span></a>`; };
+const beadCard = (m, lang) => { const { w, h } = size(m.rows); const href = lang === 'nb' ? `/no/perlemonstre/${noSlug(m)}/` : `/bead-patterns/${m.slug}/`; return `<a class="card" href="${href}"><img src="/img/beads/${m.slug}.png" alt="" width="${(w + 2) * 12}" height="${(h + 2) * 12}" loading="lazy"><b>${esc(lang === 'nb' ? m.no : m.name)}</b><span>${w} × ${h} · ${total(m.rows)} ${lang === 'nb' ? 'perler' : 'beads'}</span></a>`; };
+// {{slug}} in category texts becomes the real size, bead count and colour count of that motif.
+const fillFacts = (html, lang) => html.replace(/\{\{([\w-]+)\}\}/g, (_, slug) => { const { rows } = MOTIF_BY[slug]; const { w, h } = size(rows); const c = beadList(rows, 'hama-midi').length; return lang === 'nb' ? `${w} × ${h}, ${total(rows)} perler i ${c} farger` : `${w} × ${h}, ${total(rows)} beads in ${c} colours`; });
 
 for (const m of MOTIFS) checkMotif(m);
 // ---------------------------------------------------------------- bead previews
@@ -154,21 +156,23 @@ for (const lang of ['en', 'nb']) {
     const siblings = MOTIFS.filter((x) => x.cats.includes(cat.id));
     const idx = siblings.findIndex((x) => x.slug === m.slug);
     const prev = siblings[(idx - 1 + siblings.length) % siblings.length], next = siblings[(idx + 1) % siblings.length];
-    const similar = [...siblings.slice(idx + 1), ...siblings.slice(0, idx)].slice(0, 6);
+    const similar = [...new Set([...(BEAD_RELATED[m.slug] || []).map((s) => MOTIF_BY[s]), ...siblings.slice(idx + 1), ...siblings.slice(0, idx)].map((x) => x.slug))].slice(0, 6).map((s) => MOTIF_BY[s]);
     const pEn = `/bead-patterns/${m.slug}/`, pNo = `/no/perlemonstre/${noSlug(m)}/`;
     const p = nb ? pNo : pEn;
     const name = nb ? m.no : m.name;
     const catUrl = nb ? `/no/perlemonstre/${cat.no}/` : `/bead-patterns/${cat.id}/`;
     const crumbs = nb ? [['PatternGrids', '/no/'], ['Perlemønstre', '/no/perlemonstre/'], [cat.noName, catUrl], [name, p]] : [['PatternGrids', '/'], ['Bead patterns', '/bead-patterns/'], [cat.name, catUrl], [name, p]];
     const title = nb ? `${name} – perlemønster i 1:1 med perleliste (${w}×${h})` : `${name} Perler Bead Pattern – Free 1:1 Printable (${w}×${h})`;
-    const desc = nb ? `Gratis perlemønster: ${lowerFirst(name)}, ${w} × ${h} perler, ${n} perler i ${colours} farger. Skrives ut i riktig størrelse for Hama, Perler og Artkal, med perleliste for hvert merke.`
-      : `Free ${lowerFirst(name)} fuse bead pattern, ${w} × ${h} beads: ${n} beads in ${colours} colours. Prints at the true size of Hama, Perler and Artkal pegboards, with a bead list for each brand.`;
+    const desc = nb ? `Gratis perlemønster: ${lowerFirst(name)}, ${w} × ${h} perler, ${n} perler i ${colours} farger. Skriv ut i 1:1 eller lagre som PDF, med fargekoder og antall for Hama, Perler og Artkal.`
+      : `Free ${lowerFirst(name)} Perler bead pattern, ${w} × ${h}: ${n} beads in ${colours} colours. Print the chart at 1:1 or save it as a PDF, with colour counts for Hama, Perler and Artkal.`;
     const sizes = nb
-      ? `<ul class="facts"><li><b>${w} × ${h}</b> perler</li><li><b>${n}</b> perler, <b>${colours}</b> farger</li><li>Ferdig størrelse med midiperler (5 mm): <b>${cmNo(w * 5)} × ${cmNo(h * 5)} cm</b></li><li>Med miniperler (2,6 mm): <b>${cmNo(w * 2.6)} × ${cmNo(h * 2.6)} cm</b></li><li>Får plass på ett stort firkantet brett (29 × 29)</li></ul>`
-      : `<ul class="facts"><li><b>${w} × ${h}</b> beads</li><li><b>${n}</b> beads in <b>${colours}</b> colours</li><li>Finished size with 5 mm beads: <b>${cm(w * 5)} × ${cm(h * 5)} cm</b> (${inch(w * 5)} × ${inch(h * 5)} in)</li><li>With 2.6 mm mini beads: <b>${cm(w * 2.6)} × ${cm(h * 2.6)} cm</b> (${inch(w * 2.6)} × ${inch(h * 2.6)} in)</li><li>Fits one large square pegboard (29 × 29)</li></ul>`;
+      ? `<ul class="facts"><li>Ferdig størrelse med midiperler (5 mm): <b>${cmNo(w * 5)} × ${cmNo(h * 5)} cm</b></li><li>Med miniperler (2,6 mm): <b>${cmNo(w * 2.6)} × ${cmNo(h * 2.6)} cm</b></li><li>Får plass på ett stort firkantet brett (29 × 29)</li></ul>`
+      : `<ul class="facts"><li>Finished size with 5 mm beads: <b>${cm(w * 5)} × ${cm(h * 5)} cm</b> (${inch(w * 5)} × ${inch(h * 5)} in)</li><li>With 2.6 mm mini beads: <b>${cm(w * 2.6)} × ${cm(h * 2.6)} cm</b> (${inch(w * 2.6)} × ${inch(h * 2.6)} in)</li><li>Fits one large square pegboard (29 × 29)</li></ul>`;
     const body = `${crumbsHTML(crumbs, lang)}
 <article class="pattern">
-<header class="pattern-head"><h1>${esc(nb ? `${name} – perlemønster` : `${name} bead pattern`)}</h1><p class="lead">${esc(nb ? `${w} × ${h} perler · ${n} perler · ${colours} farger · mønster ${m.id}` : `${w} × ${h} beads · ${n} beads · ${colours} colours · pattern ${m.id}`)}</p></header>
+<header class="pattern-head"><h1>${esc(nb ? `${name} – perlemønster` : `${name} bead pattern`)}</h1><p class="lead">${esc(nb ? `${w} × ${h} perler · ${n} perler · ${colours} farger · mønster ${m.id}` : `${w} × ${h} beads · ${n} beads · ${colours} colours · pattern ${m.id}`)}</p>
+<p class="free">${nb ? '<b>Gratis:</b> skriv ut i 1:1 eller lagre som PDF. Ingen registrering.' : '<b>Free chart:</b> print at 1:1 or save as a PDF. No sign-up.'}</p>
+<ul class="counts" aria-label="${nb ? 'Perler per farge (Hama Midi)' : 'Beads per colour (Hama Midi)'}">${lists['hama-midi'].map((e) => `<li><span class="sw" style="background:${e.hex}"></span> ${esc(nb ? COLOUR_NO[e.name] || e.name : e.name)} <b>${e.count}</b></li>`).join('')}</ul></header>
 <div class="pattern-grid">
 <figure class="preview"><img src="/img/beads/${m.slug}.png" width="${(w + 2) * 12}" height="${(h + 2) * 12}" alt="${esc(nb ? `${name}: perlemønster, forhåndsvisning` : `${name} perler bead pattern preview`)}"><figcaption>${nb ? 'Forhåndsvisning. Hele rutenettet med symboler kommer i utskriften.' : 'Preview. The full chart with symbols is in the print.'}</figcaption></figure>
 <div>${sizes}${printPanel(lang)}</div>
@@ -194,7 +198,7 @@ ${viewerBox(lang)}
     const desc = c.desc ? c.desc[nb ? 'no' : 'en'](list.length) : nb ? `${list.length} gratis perlemønstre (${c.noName.toLowerCase()}) som skrives ut i riktig størrelse for perlebrettet, med perleliste for Hama, Perler og Artkal.` : `${list.length} free ${c.name.toLowerCase()} fuse bead patterns that print at the true size of your pegboard, each with a bead list for Hama, Perler and Artkal.`;
     const body = `${crumbsHTML(crumbs, lang)}<header class="page-head"><h1>${esc(nb ? `Perlemønstre: ${c.noName.toLowerCase()}` : `${c.name} bead patterns`)}</h1><p class="lead">${esc(nb ? c.noIntro : c.intro)}</p></header>
 <div class="cards">${list.map((m) => beadCard(m, lang)).join('')}</div>
-${c.more ? `<section class="prose">${nb ? c.more.no : c.more.en}</section>` : ''}<section class="prose">${nb ? TX.catFootNo : TX.catFootEn}</section>`;
+${c.more ? `<section class="prose">${fillFacts(nb ? c.more.no : c.more.en, lang)}</section>` : ''}<section class="prose">${nb ? TX.catFootNo : TX.catFootEn}</section>`;
     await write(path.join(p.slice(1), 'index.html'), layout({ lang, title, description: desc, path: p, body, ld: [crumbsLd(crumbs), { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, numberOfItems: list.length }], alt: nb ? pEn : pNo }), { alt: nb ? pEn : pNo });
   }
   // bead hub
