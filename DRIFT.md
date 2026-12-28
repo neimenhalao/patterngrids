@@ -75,10 +75,10 @@ Maks 1–2 vekstpunkter per dag. Test før publisering.
 
 ## Kamp om synlighet
 Neste mottrekk (øverst = først):
-- [ ] **Navnemakeren er for bred på mobil** (431 mot 375 px, funnet 24.12). Rett den først.
-- [ ] **Dyremønstre, først panda:** «panda perler bead pattern» ligger på plass 8,2 uten klikk. Ta størrelse, antall perler og «free 1:1 PDF» med i beskrivelsen, og lenk tydelig fra dyrekategorien. Se om samme mønster passer for alle motivsider.
 - [ ] **Jul-siden (no):** vis alle mønstrene som små bilder øverst og ta «gratis perlemønster til jul» med i ingressen. Tallet i den norske tittelen er rettet fra 13 til 21 den 2026-12-24 (c1f81bc); resten gjenstår og kan vente til høsten 2027.
-- [ ] **Santa (en):** vis størrelse og perletall i beskrivelsen, og lenk fra jul-siden med teksten «Santa perler bead pattern».
+- [ ] **Santa (en):** lenk fra jul-siden med teksten «Santa perler bead pattern». Størrelse og perletall i beskrivelsen kom med malen 2026-12-28 (c78b8e1).
+- [x] **Navnemakeren var for bred på mobil** (431 mot 375 px, gjort 2026-12-28, commit c78b8e1). Årsak: nedtrekkslister med lange valg presset rutenettkolonnen ut (`1fr` må være `minmax(0, 1fr)`). Samme feil ga 379 px på alle motiv- og bokstavsider, og lisenssiden var 573 px. Målt på 25 sider i 375 og 320 px: ingen horisontal rulling. 1:1-testen: 26 av 26 innenfor 0,13 mm.
+- [x] **Dyremønstre, først panda** (gjort 2026-12-28, commit c78b8e1): alle motivsider (en/no) har størrelse, perletall, antall farger og «gratis 1:1 / PDF» i beskrivelsen, og perler per farge øverst. Kortene viser perletall. Dyrekategorien lenker med tekst til panda og fire andre dyr med få farger (`more` i `site.js`), og beslektede dyr lenker til hverandre (`BEAD_RELATED`). Ingen titler eller adresser er endret. **Måles 2027-01-25** i Search Console: «panda perler bead pattern», utgangspunkt 12 visninger, 0 klikk, plass 8,2 (siste 7 dager, 20.–26.12).
 - [x] **Valentinsdag** (frist 2026-12-20, gjort 2026-12-24, commit c1f81bc): 7 nye motiver, tips og interne lenker på /bead-patterns/valentines/ og /no/perlemonstre/valentin/, ♥ i navnemakeren. **Måles mandag 2027-01-25** i Search Console: visninger og plass for de to sidene og de 14 nye motivsidene. Korssting-hjerter er ikke laget.
 - [ ] **Etter 14. februar 2027:** kjør `gh workflow run deploy.yml -R neimenhalao/patterngrids`, så valentinsblokken forsvinner fra forsidene (den styres av byggedatoen).
 
